@@ -1,0 +1,382 @@
+/* Variables Globales y Paletas */
+:root {
+    /* Paleta Modo Claro (Por defecto) */
+    --bg-color: #f3f4f6;
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --card-border: rgba(255, 255, 255, 0.4);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --header-bg: rgba(243, 244, 246, 0.8);
+    --glow-opacity: 0.35;
+    
+    /* Colores Semáforo y Acentos */
+    --color-green: #10b981;
+    --color-yellow: #f59e0b;
+    --color-red: #ef4444;
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    
+    /* Efectos compartidos */
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --blur-glass: blur(12px);
+    --border-radius-lg: 16px;
+    --border-radius-xl: 24px;
+}
+
+/* Paleta Modo Oscuro */
+body.theme-dark {
+    --bg-color: #111827;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --card-bg: rgba(31, 41, 55, 0.5);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --input-bg: rgba(17, 24, 39, 0.8);
+    --header-bg: rgba(17, 24, 39, 0.8);
+    --glow-opacity: 0.50;
+}
+
+/* Reset y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ocultar elementos lógicamente */
+.hidden {
+    display: none !important;
+}
+
+/* ===== HEADER ===== */
+.app-header {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+.text-green {
+    color: var(--color-green);
+}
+
+#btnToggleTheme, #btnVolver {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, background 0.3s;
+    color: var(--text-primary);
+}
+
+#btnToggleTheme:active, #btnVolver:active {
+    transform: scale(0.9);
+}
+
+/* Ocultar visualmente pero mantener espacio en grid para simetría */
+#btnVolver.hidden {
+    visibility: hidden;
+    display: flex !important;
+}
+
+/* ===== CONTENEDORES PRINCIPALES ===== */
+.pantalla {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ===== PANTALLA 1: FORMULARIO GLASSMORPHISM ===== */
+.card-form {
+    background: var(--card-bg);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-form h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-lg);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* El botón de acción principal */
+.btn-primary {
+    width: 100%;
+    padding: 1.2rem;
+    margin-top: 1rem;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-lg);
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* ===== PANTALLA 2: RESULTADOS ===== */
+
+/* 1. Veredicto (El Semáforo de Luz Difuminada) */
+.veredicto-glow {
+    position: relative;
+    padding: 3rem 1.5rem;
+    margin: -1.5rem -1.5rem 2rem -1.5rem; /* Para que ocupe todo el ancho */
+    border-radius: 0 0 40px 40px;
+    text-align: center;
+    overflow: hidden;
+    /* Efecto de luz difuminada base (se alterará con JS según el color) */
+    background: radial-gradient(circle at top, rgba(16, 185, 129, var(--glow-opacity)) 0%, rgba(16, 185, 129, 0) 70%);
+}
+
+#veredictoTexto {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--color-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.veredicto-fecha {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+}
+
+.indicadores {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.indicadores span {
+    background: var(--card-bg);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border: 1px solid var(--card-border);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* 2. Carrusel 24 Horas */
+.carrusel-container h3 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.scroll-horizontal {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scroll-horizontal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Tarjeta hora: Glassmorphism */
+.tarjeta-hora {
+    min-width: 130px; /* Más ancha para albergar más datos */
+    background: var(--card-bg);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 0.8rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    box-shadow: var(--shadow-soft);
+    
+    /* Bordes por defecto (verde) */
+    border-top: 4px solid var(--color-green);
+    border-bottom: 4px solid var(--color-green);
+}
+
+/* Variaciones de tarjeta según el riesgo */
+.tarjeta-hora.riesgo-amarillo {
+    border-top-color: var(--color-yellow);
+    border-bottom-color: var(--color-yellow);
+}
+
+.tarjeta-hora.riesgo-rojo {
+    border-top-color: var(--color-red);
+    border-bottom-color: var(--color-red);
+}
+
+.tarjeta-hora .hora {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.tarjeta-hora .icono {
+    font-size: 1.8rem;
+    margin: 0.1rem 0;
+}
+
+.tarjeta-hora .temp-carrusel {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.tarjeta-hora .detalles-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 0.3rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--card-border);
+    text-align: left;
+}
+
+/* 3. Acordeón Extendido */
+.extendido-container {
+    margin-top: 1rem;
+}
+
+details {
+    background: transparent;
+    border-top: 1px solid var(--card-border);
+    padding: 1rem 0;
+}
+
+summary {
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: '+';
+    font-size: 1.2rem;
+}
+
+details[open] summary::after {
+    content: '-';
+}
+
+#listaExtendido {
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dia-extendido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border: 1px solid var(--card-border);
+    padding: 1rem;
+    border-radius: var(--border-radius-lg);
+    font-size: 0.95rem;
+    font-weight: 600;
+}

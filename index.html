@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AgroViajes - Asistente Predictivo</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Archivo de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+
+    <!-- HEADER GENERAL -->
+    <header class="app-header">
+        <button id="btnVolver" aria-label="Volver" class="hidden">←</button>
+        <h1><span class="text-green">Agro</span>Viajes</h1>
+        <button id="btnToggleTheme" aria-label="Cambiar Tema">🌙</button>
+    </header>
+
+    <!-- PANTALLA 1: INGRESO DE PARÁMETROS -->
+    <main id="pantallaIngreso" class="pantalla">
+        <section class="card-form">
+            <h2>Datos del Viaje</h2>
+            
+            <div class="form-group">
+                <label for="selectDestino">Destinos Guardados</label>
+                <select id="selectDestino">
+                    <option value="">Seleccione o ingrese nuevo...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="inputCoordenadas">Nueva Ubicación (Google Maps)</label>
+                <input type="text" id="inputCoordenadas" placeholder="Pegar coordenadas aquí...">
+            </div>
+
+            <div class="form-group opt-guardar">
+                <label for="inputNombreLote">Guardar este lote como:</label>
+                <input type="text" id="inputNombreLote" placeholder="Ej: Lote Los Pérez (Opcional)">
+            </div>
+
+            <div class="form-group">
+                <label for="inputTurno">¿A qué hora estimás cargar?</label>
+                <input type="datetime-local" id="inputTurno">
+            </div>
+
+            <button id="btnConsultar" class="btn-primary">Consultar Pronóstico</button>
+        </section>
+    </main>
+
+    <!-- PANTALLA 2: TABLERO DE RESULTADOS -->
+    <main id="pantallaResultados" class="pantalla hidden">
+        
+        <!-- 1. El Veredicto (Luz difuminada) -->
+        <section id="veredictoContainer" class="veredicto-glow">
+            <h2 id="veredictoTexto">VEREDICTO</h2>
+            <p id="veredictoFecha" class="veredicto-fecha"></p>
+            <div class="indicadores">
+                <span id="indHumedad">Hum: --%</span>
+                <span id="indTemp">Temp: --°C</span>
+                <span id="indRocio">Rocío: --°C</span>
+                <span id="indLluvia">Lluvia: --%</span>
+            </div>
+        </section>
+
+        <!-- 2. Carrusel 24hs (Glassmorphism) -->
+        <section class="carrusel-container">
+            <h3>Próximas 24 Horas</h3>
+            <div id="carruselHoras" class="scroll-horizontal">
+                <!-- Tarjetas de Muestra (Se borrarán luego) -->
+                <div class="tarjeta-hora">
+                    <span class="hora">14:00</span>
+                    <span class="icono">☀️</span>
+                    <span class="detalle">45% Hum ↘️</span>
+                </div>
+                <div class="tarjeta-hora riesgo-amarillo">
+                    <span class="hora">15:00</span>
+                    <span class="icono">⛅</span>
+                    <span class="detalle">75% Hum ↗️</span>
+                </div>
+                <div class="tarjeta-hora riesgo-rojo">
+                    <span class="hora">16:00</span>
+                    <span class="icono">🌧️</span>
+                    <span class="detalle">88% Hum ↗️</span>
+                </div>
+                <div class="tarjeta-hora">
+                    <span class="hora">17:00</span>
+                    <span class="icono">☀️</span>
+                    <span class="detalle">50% Hum ↘️</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Pronóstico Extendido 7 Días (Acordeón) -->
+        <section class="extendido-container">
+            <details>
+                <summary>Ver Pronóstico Extendido (7 días)</summary>
+                <div id="listaExtendido">
+                    <!-- Lista de muestra (Se borrará luego) -->
+                    <div class="dia-extendido">
+                        <span>Lunes 14</span>
+                        <span>⛅ 20°C / 12°C</span>
+                        <span>0 mm</span>
+                    </div>
+                    <div class="dia-extendido">
+                        <span>Martes 15</span>
+                        <span>🌧️ 18°C / 10°C</span>
+                        <span>5 mm</span>
+                    </div>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <!-- Archivo de lógica -->
+    <script src="app.js"></script>
+</body>
+</html>
